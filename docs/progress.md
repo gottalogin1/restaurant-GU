@@ -1,5 +1,12 @@
 # Progress log
 
+## Front-end pass, 2026-12-03
+- Requested by Sanjay: the small front-end fixes from the "WordPress or a native rebuild" review (https://claude.ai/artifact/7W5zae4a3xjnJv4vTAXjdb).
+- Done: the light/dark switch and the restaurant page's Save and Share buttons take their space from the first paint when scripts run (no more layout shift on phones); the plugin's `wp-i18n` scripts load in the footer, so `hooks.min.js` and `i18n.min.js` no longer block the first paint; the emoji loader is removed. Details and numbers: docs/performance.md §7.
+- Result: Lighthouse mobile, no cache: home 99 → 100, directory 95 → 100, restaurant page 94 → 100, map 99 → 100.
+- Checked: PHPCS clean; PHPUnit 605 tests pass. No console errors on home, directory, restaurant, map, /ja/restaurants/, /saved/ and /what-to-eat/; Japanese text still shows.
+- Remaining: test the live site with PageSpeed Insights after launch, once card and hero photos are in (image loading is not covered by these numbers).
+
 ## Speed pass, 2026-10-26
 - Requested by Sanjay: tighten the plugin's code so pages load faster. Measured every public page type on the local stack with 1,740 sample restaurants, no object or page cache (docs/performance.md §6).
 - Done: the New badge reads restaurant IDs only (Queries::recent_opening_ids) instead of loading every restaurant in the change log; recent openings skip baseline rows before loading posts; Restaurant_View::prime loads a list's posts, meta, terms, featured images and approved uploads in a few queries (home rows, directory, saved lists, dish pages); Term_Slugs reads the term cache; WooCommerce scripts, styles and jQuery load only on shop pages.

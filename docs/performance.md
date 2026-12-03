@@ -214,3 +214,51 @@ dish and policy pages are pixel-identical before and after.
 To repeat: the profiling helpers are not in the repository. Log `timer_stop()`,
 `$wpdb->num_queries` and, with `SAVEQUERIES`, each query's caller from a `shutdown`
 action in a must-use plugin on the local stack, then group the queries by caller.
+
+## 7. Front-end pass, 2026-12-03
+
+Requested by Sanjay after the "WordPress or a native rebuild" review
+(https://claude.ai/artifact/7W5zae4a3xjnJv4vTAXjdb). Lighthouse 12.8.2, mobile preset
+(simulated: 4x CPU slowdown, 150 ms round trips, about 1.6 Mbit/s), local Docker stack
+with 1,740 sample restaurants (no photos), `WP_DEBUG` off, no object or page cache,
+median of 3 runs.
+
+### What was wrong
+
+1. **Layout shift from the light/dark switch.** The block is printed `hidden` and
+   color-scheme.js shows it after load. On phones it wraps onto a new line, so the
+   header grew from 113 to 167 px and pushed the page down (shift 0.13 on the
+   directory, 0.14 on a restaurant page; Lighthouse calls under 0.1 "good").
+2. **Layout shift from Save and Share** on restaurant pages: shown by saved.js and
+   share.js after load, they wrapped the action bar from one row to two.
+3. **Render-blocking scripts.** The plugin's front-end scripts that use `wp-i18n` were
+   in the head group, so WordPress printed `hooks.min.js` and `i18n.min.js` in the head
+   as blocking scripts.
+4. **Emoji loader** (an inline module script and styles) on every page.
+
+### What changed
+
+- head.js already sets `data-theme-choice` on `<html>` before the page is drawn. When
+  that attribute is there, the switch and the hidden Save and Share buttons take their
+  space from the first paint (`color-scheme.css`, `site.css`). Without JavaScript they
+  stay hidden, as before. A Share button that the browser cannot support keeps an
+  empty space.
+- The scripts that depend on `wp-i18n` load in the footer (`'in_footer' => true`), still
+  deferred. WordPress registers `wp-hooks` and `wp-i18n` in the footer group, so they
+  now follow. Translations still load (checked on `/ja/restaurants/`).
+- `Site\Assets::register()` removes the emoji detection script and emoji styles.
+
+Left as is: the core navigation block's inline CSS (21 KB raw, 2.6 KB gzipped). A
+smaller menu would mean replacing the core block and its phone overlay.
+
+### Before and after (WordPress, no cache)
+
+| Page | Score | Layout shift | Blocking scripts in head |
+|---|---|---|---|
+| Home | 99 → 100 | 0.055 → 0 | 2 → 0 |
+| Directory | 95 → 100 | 0.130 → 0.021 | 2 → 0 |
+| Restaurant page | 94 → 100 | 0.140 → 0.014 | 2 → 0 |
+| Map | 99 → 100 | 0.055 → 0 | 2 → 0 |
+
+To repeat: `npm install lighthouse@12` in a scratch folder, then
+`lighthouse http://localhost:8080/<page> --only-categories=performance --form-factor=mobile`.

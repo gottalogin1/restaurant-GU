@@ -16,6 +16,15 @@
 	display: none;
 }
 
+/*
+ * head.js sets data-theme-choice before the page is drawn, so the switch can
+ * take its space at once. Shown only after color-scheme.js runs, it pushed the
+ * page down on phones (layout shift in Lighthouse).
+ */
+html[data-theme-choice] .gr-scheme[hidden] {
+	display: inline-flex;
+}
+
 .gr-scheme__option {
 	display: inline-flex;
 	align-items: center;

@@ -84,7 +84,16 @@ final class View {
 	 */
 	public static function register_script(): void {
 		$handle = Assets::SCRIPTS['saved'];
-		wp_register_script( $handle, plugins_url( 'assets/site/saved.js', GUAM_RESTAURANTS_CORE_FILE ), array( 'wp-i18n' ), GUAM_RESTAURANTS_CORE_VERSION, array( 'strategy' => 'defer' ) );
+		wp_register_script(
+			$handle,
+			plugins_url( 'assets/site/saved.js', GUAM_RESTAURANTS_CORE_FILE ),
+			array( 'wp-i18n' ),
+			GUAM_RESTAURANTS_CORE_VERSION,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
 		wp_set_script_translations( $handle, 'guam-restaurants-core' );
 	}
 

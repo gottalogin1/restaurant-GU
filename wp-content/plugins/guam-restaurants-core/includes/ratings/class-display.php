@@ -43,7 +43,16 @@ final class Display {
 	public static function register_assets_and_block(): void {
 		$base = plugins_url( 'assets/ratings/', GUAM_RESTAURANTS_CORE_FILE );
 
-		wp_register_script( self::SCRIPT, $base . 'ratings.js', array( 'wp-i18n' ), GUAM_RESTAURANTS_CORE_VERSION, array( 'strategy' => 'defer' ) );
+		wp_register_script(
+			self::SCRIPT,
+			$base . 'ratings.js',
+			array( 'wp-i18n' ),
+			GUAM_RESTAURANTS_CORE_VERSION,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
 		wp_set_script_translations( self::SCRIPT, 'guam-restaurants-core' );
 		wp_register_style( self::STYLE, $base . 'ratings.css', array(), GUAM_RESTAURANTS_CORE_VERSION );
 

@@ -123,7 +123,10 @@ final class Tracking {
 			plugins_url( 'assets/ads/rotation.js', GUAM_RESTAURANTS_CORE_FILE ),
 			array( 'wp-i18n' ),
 			GUAM_RESTAURANTS_CORE_VERSION,
-			array( 'strategy' => 'defer' )
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
 		);
 		wp_set_script_translations( Slot::ROTATION, 'guam-restaurants-core' );
 	}

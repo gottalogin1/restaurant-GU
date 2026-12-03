@@ -38,6 +38,11 @@ final class Assets {
 	 */
 	public static function register(): void {
 		add_action( 'init', array( self::class, 'register_assets' ) );
+
+		// Current browsers draw emoji themselves. The loader adds a script and styles to every page.
+		remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+		remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
+		remove_action( 'wp_print_styles', 'print_emoji_styles' );
 	}
 
 	/**
@@ -51,10 +56,28 @@ final class Assets {
 
 		wp_register_style( self::STYLE, $base . 'site.css', array(), $ver );
 
-		wp_register_script( self::SCRIPTS['hours'], $base . 'hours.js', array( 'wp-i18n' ), $ver, array( 'strategy' => 'defer' ) );
+		wp_register_script(
+			self::SCRIPTS['hours'],
+			$base . 'hours.js',
+			array( 'wp-i18n' ),
+			$ver,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
 		wp_set_script_translations( self::SCRIPTS['hours'], 'guam-restaurants-core' );
 
-		wp_register_script( self::SCRIPTS['directory'], $base . 'directory.js', array( 'wp-i18n', self::SCRIPTS['hours'] ), $ver, array( 'strategy' => 'defer' ) );
+		wp_register_script(
+			self::SCRIPTS['directory'],
+			$base . 'directory.js',
+			array( 'wp-i18n', self::SCRIPTS['hours'] ),
+			$ver,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
 		wp_set_script_translations( self::SCRIPTS['directory'], 'guam-restaurants-core' );
 		wp_add_inline_script(
 			self::SCRIPTS['directory'],
@@ -69,14 +92,41 @@ final class Assets {
 
 		wp_register_script( self::SCRIPTS['share'], $base . 'share.js', array(), $ver, array( 'strategy' => 'defer' ) );
 
-		wp_register_script( self::SCRIPTS['photos'], $base . 'photos.js', array( 'wp-i18n' ), $ver, array( 'strategy' => 'defer' ) );
+		wp_register_script(
+			self::SCRIPTS['photos'],
+			$base . 'photos.js',
+			array( 'wp-i18n' ),
+			$ver,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
 		wp_set_script_translations( self::SCRIPTS['photos'], 'guam-restaurants-core' );
 
-		wp_register_script( self::SCRIPTS['picker'], $base . 'picker.js', array( 'wp-i18n', self::SCRIPTS['hours'] ), $ver, array( 'strategy' => 'defer' ) );
+		wp_register_script(
+			self::SCRIPTS['picker'],
+			$base . 'picker.js',
+			array( 'wp-i18n', self::SCRIPTS['hours'] ),
+			$ver,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
 		wp_set_script_translations( self::SCRIPTS['picker'], 'guam-restaurants-core' );
 		wp_add_inline_script( self::SCRIPTS['picker'], 'window.guamRestaurantsPicker = ' . wp_json_encode( array( 'endpoint' => rest_url( Rest_Controller::NAMESPACE . '/pick' ) ) ) . ';', 'before' );
 
-		wp_register_script( self::SCRIPTS['map'], $base . 'map.js', array( 'wp-i18n' ), $ver, array( 'strategy' => 'defer' ) );
+		wp_register_script(
+			self::SCRIPTS['map'],
+			$base . 'map.js',
+			array( 'wp-i18n' ),
+			$ver,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
 		wp_set_script_translations( self::SCRIPTS['map'], 'guam-restaurants-core' );
 		wp_add_inline_script( self::SCRIPTS['map'], 'window.guamRestaurantsMap = ' . wp_json_encode( Maps::script_settings() ) . ';', 'before' );
 	}
