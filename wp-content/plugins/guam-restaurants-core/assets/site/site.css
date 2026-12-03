@@ -775,6 +775,16 @@
 	display: none;
 }
 
+/*
+ * saved.js and share.js show Save and Share after load. When scripts run
+ * (head.js has set data-theme-choice), keep their space from the start, so the
+ * action bar does not grow after load (layout shift in Lighthouse).
+ */
+html[data-theme-choice] .gr-hero__actions .gr-action[hidden] {
+	display: inline-flex;
+	visibility: hidden;
+}
+
 /* Restaurant page */
 .gr-section-title {
 	font-size: 1.35rem;

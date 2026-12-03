@@ -58,7 +58,16 @@ final class Display {
 	 * @return void
 	 */
 	public static function register_assets_and_block(): void {
-		wp_register_script( self::SCRIPT, plugins_url( 'assets/corrections/corrections.js', GUAM_RESTAURANTS_CORE_FILE ), array( 'wp-i18n' ), GUAM_RESTAURANTS_CORE_VERSION, array( 'strategy' => 'defer' ) );
+		wp_register_script(
+			self::SCRIPT,
+			plugins_url( 'assets/corrections/corrections.js', GUAM_RESTAURANTS_CORE_FILE ),
+			array( 'wp-i18n' ),
+			GUAM_RESTAURANTS_CORE_VERSION,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
 		wp_set_script_translations( self::SCRIPT, 'guam-restaurants-core' );
 		wp_register_style( self::STYLE, plugins_url( 'assets/corrections/corrections.css', GUAM_RESTAURANTS_CORE_FILE ), array( Advertising_Display::STYLE ), GUAM_RESTAURANTS_CORE_VERSION );
 
