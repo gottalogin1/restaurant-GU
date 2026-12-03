@@ -46,12 +46,14 @@ DEPLOY_BACKUP_DIR="${DEPLOY_BACKUP_DIR:-$DEPLOY_PATH/../deploy-backups}"
 
 printf '\n==> Getting the latest code\n'
 script_before="$(git hash-object "$SELF")"
-head_before="$(git rev-parse HEAD)"
+# Set when the previous version of this script started this one, so the list of new commits
+# still starts from where the folder was.
+head_before="${UPDATE_LIVE_FROM:-$(git rev-parse HEAD)}"
 git switch -q main
 git pull -q --ff-only origin main
 if [ "$(git hash-object "$SELF")" != "$script_before" ]; then
 	# This script itself changed: start the new version (its pull finds nothing new).
-	exec bash "$SELF"
+	UPDATE_LIVE_FROM="$head_before" exec bash "$SELF"
 fi
 if [ "$(git rev-parse HEAD)" = "$head_before" ]; then
 	echo "No new commits."
