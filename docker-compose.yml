@@ -125,6 +125,7 @@ services:
       # WooCommerce (premium profile checkout), downloaded by `make woocommerce`.
       - ./.cache/plugins/woocommerce:/var/www/html/wp-content/plugins/woocommerce
       - .:/project
+      - ./docker/php/cli.ini:/usr/local/etc/php/conf.d/zz-guam-restaurants-cli.ini:ro
 
   # Composer without installing PHP on your machine: `docker compose run --rm composer install`.
   composer:
