@@ -324,6 +324,12 @@ Legal and code:
 - Tested 2026-10-19 in the cloud stack with a faked wordpress.org answer (the real host is blocked there): Akismet 5.7.2 → fake 99.0 updated and reported; WooCommerce 11.3.0 reported, not installed; unreachable path prints the skip message and exits 0.
 - Remaining: bump `WOOCOMMERCE_VERSION`/`WOOCOMMERCE_SHA256` when a newer WooCommerce is wanted.
 
+## Live server updates in one step, 2026-12-04
+- Requested by Sanjay (2026-12-04): he no longer updates through the local Windows copy, and `make update` does not work on the live server (eatguam.com, no Docker).
+- Done: `bin/update-live.sh`, run on the server as root or the site user: switches to the clone's owner, `git pull` on main, `bin/deploy.sh production` unless that commit is already live, then `bin/update-plugins.sh` (WooCommerce still skipped). [deployment.md](deployment.md) §3.
+- Fixed alongside: preflight failed "Search engines" on production while the site is hidden before launch, so every `bin/deploy.sh production` stopped after copying the code. It now warns, as the table in [deployment.md](deployment.md) §4 already said; unticking it is on the launch checklist.
+- Remaining: first real run on the server (the cloud container cannot reach it).
+
 ## Scheduled job controls, 2026-10-19
 - Requested by Sanjay (2026-10-19): an admin toggle for timed tasks, to turn them on and off and trigger another run.
 - Found: in the local Docker stack WP-Cron never ran. It calls the site address (`http://localhost:8080`), which nothing answers inside the container, so every due event waited forever. `docker-compose.yml` now sets `GUAM_RESTAURANTS_CRON_LOOPBACK_URL=http://localhost` and `Monitoring\Job_Controls` points WP-Cron's call there. After this update the local site starts running its jobs on visits for the first time.
