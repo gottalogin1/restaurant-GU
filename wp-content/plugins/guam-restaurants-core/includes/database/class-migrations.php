@@ -10,6 +10,7 @@ namespace GuamRestaurants\Core\Database;
 use GuamRestaurants\Core\Config;
 use GuamRestaurants\Core\Content_Types;
 use GuamRestaurants\Core\Mall_Verification;
+use GuamRestaurants\Core\Site\Cache;
 use GuamRestaurants\Core\Site\Intro;
 use GuamRestaurants\Core\Term_Meta;
 
@@ -80,7 +81,55 @@ final class Migrations {
 			'2026-11-26-buffet-research'         => static function (): void {
 				\GuamRestaurants\Core\Site\Buffets::apply_research();
 			},
+			// Sanjay, 2026-12-03: no stock photos. Delete the Openverse cuisine photos
+			// (images with a `_gr_photo_credit`, which only the cuisine photo command
+			// wrote) and their files, and the cuisine settings that pointed at them.
+			'2026-12-03-remove-stock-photos'     => static function (): void {
+				self::remove_stock_photos();
+			},
 		);
+	}
+
+	/**
+	 * Deletes the Openverse cuisine photos. An image someone also set as a
+	 * featured image is kept (only its credit is dropped).
+	 *
+	 * @return int Images deleted.
+	 */
+	public static function remove_stock_photos(): int {
+		$deleted = 0;
+		$ids     = get_posts(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'any',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+				'meta_key'       => '_gr_photo_credit', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- one-time migration.
+			)
+		);
+		foreach ( $ids as $id ) {
+			$featured = get_posts(
+				array(
+					'post_type'      => 'any',
+					'post_status'    => 'any',
+					'posts_per_page' => 1,
+					'fields'         => 'ids',
+					'meta_key'       => '_thumbnail_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- one-time migration.
+					'meta_value'     => (string) $id, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- one-time migration.
+				)
+			);
+			if ( $featured ) {
+				delete_post_meta( (int) $id, '_gr_photo_credit' );
+				continue;
+			}
+			if ( wp_delete_attachment( (int) $id, true ) ) {
+				++$deleted;
+			}
+		}
+		delete_metadata( 'term', 0, 'gr_photo_id', '', true );
+		delete_metadata( 'term', 0, 'gr_photo_query', '', true );
+		Cache::flush();
+		return $deleted;
 	}
 
 	/**

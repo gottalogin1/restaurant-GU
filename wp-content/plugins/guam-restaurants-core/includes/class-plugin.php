@@ -126,6 +126,7 @@ final class Plugin {
 		Admin\Website_Followup_Screen::register();
 		Admin\Tag_Origins_Box::register();
 		Photos\Website_Photo_Box::register();
+		Photos\Social_Embeds::register();
 		Admin\Special_Hours_Box::register();
 		Admin\Buffet_Box::register();
 		Admin\Local_Events_Screen::register();

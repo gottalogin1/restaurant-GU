@@ -94,7 +94,8 @@ final class Headers {
 	 *
 	 * Hosts: OpenFreeMap or the configured map style (fetched by MapLibre,
 	 * so connect-src https: covers any provider), Google Maps Embed
-	 * (frame), PayPal (checkout scripts and frames), and the analytics
+	 * (frame), Instagram and Facebook embeds (frames, Photos\Social_Embeds),
+	 * PayPal (checkout scripts and frames), and the analytics
 	 * script when it is on another host (Umami Cloud).
 	 *
 	 * @return array<string, string[]>
@@ -113,7 +114,7 @@ final class Headers {
 			'img-src'         => array( "'self'", 'data:', 'blob:', 'https:' ),
 			'font-src'        => array( "'self'", 'data:' ),
 			'connect-src'     => array( "'self'", 'https:' ),
-			'frame-src'       => array_merge( array( "'self'", 'https://www.google.com' ), $paypal ),
+			'frame-src'       => array_merge( array( "'self'", 'https://www.google.com' ), \GuamRestaurants\Core\Photos\Social_Embeds::FRAME_HOSTS, $paypal ),
 			'worker-src'      => array( "'self'", 'blob:' ),
 			'child-src'       => array( "'self'", 'blob:' ),
 			'object-src'      => array( "'none'" ),

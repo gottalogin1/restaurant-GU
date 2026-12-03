@@ -10,7 +10,7 @@ namespace GuamRestaurants\Core\Tests;
 use GuamRestaurants\Core\Content_Types;
 use GuamRestaurants\Core\Highlights\Policy_Page;
 use GuamRestaurants\Core\Legal\Pages as Legal_Pages;
-use GuamRestaurants\Core\Photos\Cuisine_Photos;
+use GuamRestaurants\Core\Photos\Street_Photos;
 use GuamRestaurants\Core\Ratings\Rest_Controller as Ratings_Rest;
 use GuamRestaurants\Core\Restaurant_Meta;
 use GuamRestaurants\Core\Site\Cache;
@@ -477,18 +477,15 @@ class Translation_Test extends Test_Case {
 	 * Photo credits keep the author and licence as written; the label is translated.
 	 */
 	public function test_photo_credit_keeps_author_and_licence() {
-		$html = Cuisine_Photos::credit_html(
+		$html = Street_Photos::credit_html(
 			array(
-				'creator'     => 'Jane Doe',
-				'source_url'  => 'https://example.org/p',
-				'license'     => 'by',
-				'license_url' => 'https://creativecommons.org/licenses/by/2.0/',
-			),
-			true
+				'image_id' => '123',
+				'creator'  => 'jane_doe',
+			)
 		);
-		$this->assertStringContainsString( self::KEEP . 'Jane Doe</span>', $html );
-		$this->assertStringContainsString( self::KEEP . 'CC BY</span>', $html );
-		$this->assertStringNotContainsString( self::KEEP . 'Illustrative', $html );
+		$this->assertStringContainsString( self::KEEP . 'jane_doe</span>', $html );
+		$this->assertStringContainsString( self::KEEP . 'CC BY-SA 4.0</span>', $html );
+		$this->assertStringNotContainsString( self::KEEP . 'Street photo', $html );
 	}
 
 	/**

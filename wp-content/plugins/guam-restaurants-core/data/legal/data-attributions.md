@@ -13,6 +13,12 @@
 - **Map images:** [OpenFreeMap](https://openfreemap.org/), using the [OpenMapTiles](https://www.openmaptiles.org/) schema, © OpenMapTiles, © OpenStreetMap contributors. Maps are drawn with [MapLibre GL JS](https://maplibre.org/) (BSD license).
 - **Google Maps:** some restaurant pages show an embedded Google map, under Google's terms.
 
+## Photos
+
+- **Uploaded photos.** Photos from visitors and owners are uploaded under our [photo upload agreement]({photo_agreement_url}) and approved by an administrator before they appear.
+- **Instagram and Facebook posts.** Some pages show posts from the restaurant's own Instagram or Facebook account, in Instagram's or Facebook's own frame. The posts stay on those accounts and belong to whoever posted them.
+- **Street photos:** [Mapillary](https://www.mapillary.com/), shown with the Mapillary logo and the photographer's user name, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Our copies are resized and cropped and are shared under the same license. Each photo links to its page on Mapillary.
+
 ## Ratings
 
 Ratings from Google, Yelp and Foursquare are shown next to their source's name, as each service provides them, and link back to that service. They belong to those services and their users; we do not change or combine them. Reviews written on this site are shown separately and are labeled as reviews from our users.

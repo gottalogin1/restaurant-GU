@@ -284,7 +284,7 @@
 	padding: 0.75rem 1rem 0.85rem;
 }
 
-/* Photo, or a tinted panel with the cuisine name (Restaurant_View::media()). */
+/* Photo, street photo, or a plain panel with an icon and the cuisine name (Restaurant_View::media()). */
 .gr-card__media,
 .gr-hero__media {
 	aspect-ratio: 16 / 10;
@@ -302,20 +302,34 @@
 .gr-card__media--empty,
 .gr-hero__media--empty {
 	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
 	align-items: center;
 	justify-content: center;
 	padding: 1rem;
 	box-sizing: border-box;
-	background: hsl(var(--gr-hue, 190) 45% 90%);
-	color: hsl(var(--gr-hue, 190) 45% 24%);
+	background: radial-gradient(circle at 30% 25%, hsl(var(--gr-hue, 190) 45% 96%), hsl(var(--gr-hue, 190) 35% 88%));
+	color: hsl(var(--gr-hue, 190) 40% 26%);
 	font-weight: 700;
-	font-size: 1.15rem;
+	font-size: 1.05rem;
 	text-align: center;
 }
 
-/* Cuisine photo from Openverse: always labeled and credited (Cuisine_Photos). */
-.gr-card__media--stock,
-.gr-hero__media--stock {
+.gr-media__icon {
+	width: 2rem;
+	height: 2rem;
+	fill: currentColor;
+	opacity: 0.5;
+}
+
+.gr-hero__media--empty .gr-media__icon {
+	width: 3rem;
+	height: 3rem;
+}
+
+/* Street photo from Mapillary: always credited with the Mapillary logo (Street_Photos). */
+.gr-card__media--street,
+.gr-hero__media--street {
 	position: relative;
 }
 
@@ -333,6 +347,60 @@
 
 .gr-media__credit a {
 	color: inherit;
+}
+
+/* More specific than the photo rule above, which fills the box. */
+.gr-media__credit .gr-media__logo {
+	display: inline-block;
+	width: auto;
+	height: 0.65rem;
+	vertical-align: -0.05rem;
+	object-fit: contain;
+}
+
+/*
+ * Instagram or Facebook post in its own frame (Social_Embeds). social.js
+ * adds the frame above the link after the page has loaded; the box keeps
+ * its size and the link stays at the bottom, so nothing moves.
+ */
+.gr-embed {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 33.75rem;
+	height: 40rem;
+	margin-inline: auto;
+	border-radius: var(--gr-radius);
+	overflow: hidden;
+	background: var(--gr-surface);
+}
+
+.gr-embed--instagram:not(.is-loaded) {
+	background: linear-gradient(135deg, rgb(254 218 117 / 25%), rgb(214 41 118 / 18%), rgb(79 91 213 / 22%));
+}
+
+.gr-embed--facebook:not(.is-loaded) {
+	background: rgb(24 119 242 / 12%);
+}
+
+.gr-embed.is-loaded {
+	background: var(--gr-surface);
+}
+
+.gr-embed__frame {
+	flex: 1 1 auto;
+	width: 100%;
+	min-height: 0;
+	border: 0;
+}
+
+.gr-embed__link {
+	display: block;
+	padding: 0.5rem 0.75rem;
+	font-size: 0.9rem;
+	text-align: center;
 }
 
 .gr-badges {
@@ -719,6 +787,12 @@
 	aspect-ratio: 16 / 8;
 }
 
+/* A post stands in for the photo: its own height, and after the name on phones. */
+.gr-hero__media--embed {
+	aspect-ratio: auto;
+	order: 1;
+}
+
 .gr-hero__name {
 	font-size: clamp(1.75rem, 4vw, 2.5rem);
 	line-height: 1.15;
@@ -990,6 +1064,10 @@ html[data-theme-choice] .gr-hero__actions .gr-action[hidden] {
 	.gr-hero {
 		grid-template-columns: 3fr 2fr;
 		align-items: center;
+	}
+
+	.gr-hero__media--embed {
+		order: 0;
 	}
 }
 
@@ -1267,6 +1345,20 @@ html[data-theme-choice] .gr-hero__actions .gr-action[hidden] {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
 	gap: 0.75rem;
+	margin: 0 0 1rem;
+	padding: 0;
+	list-style: none;
+}
+
+.gr-photos__subtitle {
+	margin: 1.25rem 0 0.25rem;
+	font-size: 1.1rem;
+}
+
+.gr-photos__embeds {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+	gap: 1rem;
 	margin: 0 0 1rem;
 	padding: 0;
 	list-style: none;

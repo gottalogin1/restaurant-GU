@@ -14,8 +14,9 @@ use GuamRestaurants\Core\Site\Assets;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Block `guam-restaurants/photo-gallery`. The photos and the form are
- * rendered on the server; assets/site/photos.js sends the form. Logged-in
+ * Block `guam-restaurants/photo-gallery`. The photos, the restaurant's
+ * Instagram and Facebook posts (Social_Embeds) and the form are rendered
+ * on the server; assets/site/photos.js sends the form. Logged-in
  * visitors (whose pages are not page-cached) get a REST nonce so the photo
  * is linked to their account; everyone else confirms an email address.
  */
@@ -76,15 +77,29 @@ final class Photo_Gallery {
 		foreach ( $photos as $photo ) {
 			$items .= self::figure( $photo );
 		}
-		$list = '' !== $items
-			? '<ul class="gr-photos__grid">' . $items . '</ul>'
-			: '<p class="gr-photos__empty">' . esc_html__( 'No photos yet. Be the first to add one.', 'guam-restaurants-core' ) . '</p>';
+		$social = '';
+		foreach ( Social_Embeds::more_items( $restaurant_id ) as $embed ) {
+			$social .= '<li>' . Social_Embeds::frame( $embed, $restaurant_id ) . '</li>';
+		}
+		$list = '' !== $items ? '<ul class="gr-photos__grid">' . $items . '</ul>' : '';
+		if ( '' === $items && '' === $social && null === Social_Embeds::hero_item( $restaurant_id ) ) {
+			$list = '<p class="gr-photos__empty">' . esc_html__( 'No photos yet. Be the first to add one.', 'guam-restaurants-core' ) . '</p>';
+		}
+		if ( '' !== $social ) {
+			$social = sprintf(
+				'<h3 class="gr-photos__subtitle">%1$s</h3><p class="gr-photos__intro">%2$s</p><ul class="gr-photos__embeds">%3$s</ul>',
+				esc_html__( 'From their Instagram and Facebook', 'guam-restaurants-core' ),
+				esc_html__( 'Posts from the restaurant\'s own accounts, shown as they appear there.', 'guam-restaurants-core' ),
+				$social
+			);
+		}
 
 		return sprintf(
-			'<section class="gr-photos" id="gr-photos"><h2 class="gr-photos__title">%1$s</h2><p class="gr-photos__intro">%2$s</p>%3$s%4$s</section>',
+			'<section class="gr-photos" id="gr-photos"><h2 class="gr-photos__title">%1$s</h2><p class="gr-photos__intro">%2$s</p>%3$s%4$s%5$s</section>',
 			esc_html__( 'Photos', 'guam-restaurants-core' ),
 			esc_html__( 'Uploaded by visitors and the restaurant, and approved by an administrator before they appear.', 'guam-restaurants-core' ),
 			$list,
+			$social,
 			$form ? self::form( $restaurant_id ) : ''
 		);
 	}

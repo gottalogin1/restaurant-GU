@@ -7982,3 +7982,33 @@ msgstr "용어 목록"
 #: includes/dishes/class-glossary.php:211
 msgid "Spellings follow Guampedia. Menus often use older spellings, such as finadene for fina'denne'."
 msgstr "철자는 Guampedia를 따릅니다. 메뉴에서는 fina'denne'를 finadene로 쓰는 것처럼 예전 철자도 자주 쓰입니다."
+
+#, php-format
+msgid "Facebook page of %s"
+msgstr "%s 페이스북 페이지"
+
+#, php-format
+msgid "Facebook post by %s"
+msgstr "%s 페이스북 게시물"
+
+#, php-format
+msgid "Instagram post by %s"
+msgstr "%s 인스타그램 게시물"
+
+msgid "From their Instagram and Facebook"
+msgstr "가게 인스타그램과 페이스북에서"
+
+msgid "Posts from the restaurant's own accounts, shown as they appear there."
+msgstr "식당 공식 계정의 게시물을 그대로 보여 드립니다."
+
+msgid "See their Facebook page"
+msgstr "페이스북 페이지 보기"
+
+msgid "See this post on Facebook"
+msgstr "페이스북에서 이 게시물 보기"
+
+msgid "See this post on Instagram"
+msgstr "인스타그램에서 이 게시물 보기"
+
+msgid "Street photo"
+msgstr "거리 사진"

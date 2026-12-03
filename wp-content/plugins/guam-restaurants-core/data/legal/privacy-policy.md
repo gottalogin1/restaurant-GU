@@ -41,6 +41,8 @@ When you send a form we keep a one-way hash of your IP address and email address
 
 - **Maps.** Your browser loads map images from OpenFreeMap, which receives your IP address and browser details like any website you visit.
 - **Google Maps.** Some restaurant pages show an embedded Google map. Google receives your IP address and may set cookies in that map ([Google Privacy Policy](https://policies.google.com/privacy)).
+- **Instagram and Facebook posts.** Some restaurant pages show posts from the restaurant's own Instagram or Facebook account in Instagram's or Facebook's own frame. The frame loads only when you scroll near it. Meta then receives your IP address and browser details and may set cookies in the frame, and it can link the visit to your account if you are signed in to Instagram or Facebook ([Meta Privacy Policy](https://www.facebook.com/privacy/policy/)).
+- **Street photos.** Some restaurant photos are street-level photos from Mapillary. We keep a copy on our own server, so your browser does not contact Mapillary unless you follow the photo's link.
 - **Ratings.** Ratings from Google, Yelp and Foursquare are fetched by our server. Your browser does not contact those services unless you follow a link to them.
 
 ## Cookies
@@ -55,6 +57,7 @@ We use only the cookies the site needs to work. Saved restaurants are kept in yo
 | woocommerce_cart_hash, woocommerce_items_in_cart, wp_woocommerce_session_* | This site | Only when you buy a premium profile | Keeps your cart |
 | PayPal cookies | PayPal | Only at checkout | Payment and fraud prevention |
 | Google cookies | Google | Only on pages with an embedded Google map | Set by Google inside the map |
+| Instagram or Facebook cookies | Meta | Only on restaurant pages that show an Instagram or Facebook post, once the post loads | Set by Meta inside the post's frame |
 
 ## Who we share it with
 

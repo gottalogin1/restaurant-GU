@@ -104,6 +104,13 @@ final class Config {
 	public const GOOGLE_MAPS_EMBED_KEY = 'GUAM_RESTAURANTS_GOOGLE_MAPS_EMBED_KEY';
 
 	/**
+	 * Mapillary client token (free) for `wp guam-restaurants street-photos`
+	 * (Photos\Mapillary_Importer). Only the command uses it; pages never call
+	 * Mapillary.
+	 */
+	public const MAPILLARY_TOKEN = 'GUAM_RESTAURANTS_MAPILLARY_TOKEN';
+
+	/**
 	 * Set to 1 to let owners verify a listing claim with a code sent by text
 	 * message to the restaurant's listed phone. Off by default: texts cost
 	 * money, and a sender must be hooked to `guam_restaurants_send_claim_sms`

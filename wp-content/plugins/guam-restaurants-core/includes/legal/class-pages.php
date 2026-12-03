@@ -38,7 +38,7 @@ defined( 'ABSPATH' ) || exit;
 final class Pages {
 
 	public const OPTION  = 'guam_restaurants_legal_pages';
-	public const VERSION = '4';
+	public const VERSION = '5';
 
 	public const STATEMENT_MARKER = 'Our editorial statement';
 
@@ -171,16 +171,17 @@ final class Pages {
 		};
 		$privacy = get_privacy_policy_url();
 		return array(
-			'site'           => wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
-			'home'           => home_url( '/' ),
-			'date'           => wp_date( 'F j, Y' ),
-			'privacy_url'    => '' !== $privacy ? $privacy : home_url( '/privacy-policy/' ),
-			'terms_url'      => $page( 'terms' ),
-			'editorial_url'  => Policy_Page::url(),
-			'correction_url' => $page( 'suggest-a-correction' ),
-			'advertise_url'  => $page( 'advertise' ),
-			'disclosure_url' => $page( 'advertising-disclosure' ),
-			'contact_url'    => $page( 'contact-the-owner' ),
+			'site'                => wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
+			'home'                => home_url( '/' ),
+			'date'                => wp_date( 'F j, Y' ),
+			'privacy_url'         => '' !== $privacy ? $privacy : home_url( '/privacy-policy/' ),
+			'terms_url'           => $page( 'terms' ),
+			'editorial_url'       => Policy_Page::url(),
+			'correction_url'      => $page( 'suggest-a-correction' ),
+			'advertise_url'       => $page( 'advertise' ),
+			'disclosure_url'      => $page( 'advertising-disclosure' ),
+			'contact_url'         => $page( 'contact-the-owner' ),
+			'photo_agreement_url' => $page( 'photo-upload-agreement' ),
 		);
 	}
 
