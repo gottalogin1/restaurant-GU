@@ -167,6 +167,8 @@ full list is in [.env.example](../.env.example).
 - [ ] Uptime monitor on the health endpoint and the home page
       ([monitoring.md](monitoring.md) §1); Google Cloud budget alert.
 - [ ] `wp guam-restaurants preflight --strict` passes on production.
+- [ ] Untick Settings > Reading > "Discourage search engines" (`wp option get
+      blog_public` prints 1). Preflight warns until then.
 - [ ] After a clean week: `GUAM_RESTAURANTS_HSTS` on, then
       `GUAM_RESTAURANTS_CSP=enforce`.
 

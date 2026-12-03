@@ -121,7 +121,7 @@ final class Preflight {
 
 		$public = (bool) get_option( 'blog_public' );
 		if ( $production ) {
-			$add( 'Search engines', $public ? self::OK : self::FAIL, $public ? 'Allowed.' : 'Settings > Reading discourages search engines on the live site.' );
+			$add( 'Search engines', $public ? self::OK : self::WARN, $public ? 'Allowed.' : 'Settings > Reading discourages search engines on the live site. Right until launch; untick it at launch.' );
 		} else {
 			$add( 'Search engines', $public ? self::WARN : self::OK, $public ? 'This copy can be indexed; discourage search engines on staging.' : 'Discouraged (right for staging).' );
 		}

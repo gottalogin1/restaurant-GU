@@ -105,6 +105,21 @@ If a step after the copy fails, it prints the rollback command (§6). Tested on
 2026-10-10 against a local WordPress (`DEPLOY_SSH=local`): release, upgrade,
 preflight, smoke test and rollback all worked.
 
+**On the server, in one step (eatguam.com).** When the clone lives on the server
+(`DEPLOY_SSH=local` in `deploy/production.env`), `bin/update-live.sh` is the server's
+`make update`. Run it as root or as the site user:
+
+```
+bash /home/eatguam/restaurant-gu/bin/update-live.sh
+```
+
+It switches to the user that owns the clone (WP-CLI refuses root, and git refuses a folder
+another user owns), runs `git pull` on main and lists the new commits, then runs
+`bin/deploy.sh production` unless that commit is already live (`live-commit` in
+`DEPLOY_BACKUP_DIR`, written only after a deploy that finished), and last runs
+`bin/update-plugins.sh` from the WordPress folder. If the deploy stops, plugins are left
+alone. There is no staging copy on that server: CI on the pull request is the test.
+
 **Owned plugin and core updates:** apply on staging first (wp-admin or
 `wp plugin update <slug>`), click through the site, then repeat on production after the
 nightly backup. Keep WooCommerce and PayPal Payments updates for a quiet day; test a
