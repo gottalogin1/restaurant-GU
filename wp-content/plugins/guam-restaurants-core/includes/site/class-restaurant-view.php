@@ -11,8 +11,9 @@ use GuamRestaurants\Core\Awards\Repository as Awards;
 use GuamRestaurants\Core\Content_Types;
 use GuamRestaurants\Core\Monitoring\Queries;
 use GuamRestaurants\Core\Owners\Owner_Content;
-use GuamRestaurants\Core\Photos\Cuisine_Photos;
 use GuamRestaurants\Core\Photos\Photo_Submissions;
+use GuamRestaurants\Core\Photos\Social_Embeds;
+use GuamRestaurants\Core\Photos\Street_Photos;
 use GuamRestaurants\Core\Restaurant_Meta;
 use GuamRestaurants\Core\Saved\View as Saved_View;
 use GuamRestaurants\Core\Term_Meta;
@@ -330,7 +331,7 @@ final class Restaurant_View {
 	/**
 	 * Loads what card() reads for a list of restaurants in a few queries,
 	 * instead of several queries per card: posts, post meta, terms, term
-	 * meta, featured images and approved uploads.
+	 * meta, featured images, street photos and approved uploads.
 	 *
 	 * @param int[] $ids Restaurants.
 	 * @return void
@@ -358,16 +359,14 @@ final class Restaurant_View {
 			update_termmeta_cache( array_unique( $term_ids ) );
 		}
 
-		$thumbnails = array_filter(
-			array_map(
-				static function ( int $id ): int {
-					return (int) get_post_meta( $id, '_thumbnail_id', true );
-				},
-				$ids
-			)
-		);
-		if ( $thumbnails ) {
-			_prime_post_caches( $thumbnails, false, true );
+		$images = array();
+		foreach ( $ids as $id ) {
+			$images[] = (int) get_post_meta( $id, '_thumbnail_id', true );
+			$images[] = (int) get_post_meta( $id, Street_Photos::META, true );
+		}
+		$images = array_filter( $images );
+		if ( $images ) {
+			_prime_post_caches( $images, false, true );
 		}
 
 		$uploads = Photo_Submissions::newest_approved( $ids );
@@ -464,34 +463,40 @@ final class Restaurant_View {
 	}
 
 	/**
-	 * The restaurant's photo; else its cuisine's illustrative photo, labeled
-	 * and credited; else a tinted panel with the cuisine name.
+	 * The picture of a restaurant: its own photo; else, at the top of its
+	 * page, the first Instagram or Facebook post an editor picked; else a
+	 * street photo from Mapillary, credited; else a plain panel with an
+	 * icon and the cuisine name. List cards never load embeds.
 	 *
 	 * @param int    $restaurant_id Restaurant.
 	 * @param string $size          Image size.
 	 * @param string $css_class     Wrapper class.
-	 * @param bool   $full_credit   Say in full that a cuisine photo is not from this restaurant.
+	 * @param bool   $embed         Whether a picked post may stand in for a photo (the restaurant page top).
 	 * @return string
 	 */
-	public static function media( int $restaurant_id, string $size, string $css_class, bool $full_credit = false ): string {
+	public static function media( int $restaurant_id, string $size, string $css_class, bool $embed = false ): string {
 		$photo = self::photo_id( $restaurant_id );
 		if ( $photo > 0 ) {
 			return '<div class="' . esc_attr( $css_class ) . '">' . self::image( $photo, $size ) . '</div>';
 		}
-		$cuisines = self::terms( $restaurant_id, Content_Types::TAX_CUISINE );
-		$stock    = Cuisine_Photos::for_cuisines( $cuisines );
-		if ( null !== $stock ) {
+		$post = $embed ? Social_Embeds::hero_item( $restaurant_id ) : null;
+		if ( null !== $post ) {
+			return Social_Embeds::frame( $post, $restaurant_id, $css_class . ' ' . $css_class . '--embed' );
+		}
+		$street = Street_Photos::get( $restaurant_id );
+		if ( null !== $street ) {
 			return sprintf(
-				'<div class="%1$s %1$s--stock">%2$s%3$s</div>',
+				'<div class="%1$s %1$s--street">%2$s%3$s</div>',
 				esc_attr( $css_class ),
-				self::image( $stock['id'], $size ),
-				Cuisine_Photos::credit_html( $stock['credit'], $full_credit )
+				self::image( $street['id'], $size ),
+				Street_Photos::credit_html( $street['credit'] )
 			);
 		}
-		$label = $cuisines ? $cuisines[0]->name : __( 'Restaurant', 'guam-restaurants-core' );
-		$hue   = $cuisines ? crc32( $cuisines[0]->slug ) % 360 : 190;
+		$cuisines = self::terms( $restaurant_id, Content_Types::TAX_CUISINE );
+		$label    = $cuisines ? $cuisines[0]->name : __( 'Restaurant', 'guam-restaurants-core' );
+		$hue      = $cuisines ? crc32( $cuisines[0]->slug ) % 360 : 190;
 		return sprintf(
-			'<div class="%1$s %1$s--empty" style="--gr-hue:%2$d" aria-hidden="true"><span>%3$s</span></div>',
+			'<div class="%1$s %1$s--empty" style="--gr-hue:%2$d" aria-hidden="true"><svg class="gr-media__icon" viewBox="0 0 24 24" width="32" height="32" focusable="false"><path d="M7 2v8a2 2 0 0 1-1.5 1.94V22h-2V11.94A2 2 0 0 1 2 10V2h1.5v6h1V2h1v6h1V2zm9.5 0C18.43 2 20 4.24 20 7c0 2.1-.9 3.9-2.5 4.66V22h-2V2z"/></svg><span>%3$s</span></div>',
 			esc_attr( $css_class ),
 			(int) $hue,
 			esc_html( $label )

@@ -67,7 +67,7 @@ final class Website_Photo_Box {
 			);
 		}
 		$website = (string) get_post_meta( $post->ID, Restaurant_Meta::WEBSITE, true );
-		echo '<p class="description">' . esc_html__( 'Use only when the owner has said we may use the photo. Without permission, leave it empty: the card shows a labeled cuisine photo instead.', 'guam-restaurants-core' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Use only when the owner has said we may use the photo. Without permission, leave it empty: the page shows the restaurant\'s picked Instagram or Facebook post, or a street photo, instead.', 'guam-restaurants-core' ) . '</p>';
 		if ( '' !== $website ) {
 			printf( '<p><a href="%1$s" target="_blank" rel="noopener">%2$s</a></p>', esc_url( $website ), esc_html__( 'Open the website', 'guam-restaurants-core' ) );
 		}

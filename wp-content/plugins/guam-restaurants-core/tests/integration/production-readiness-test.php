@@ -99,6 +99,7 @@ class Production_Readiness_Test extends Test_Case {
 		$this->assertStringContainsString( "object-src 'none'", $csp );
 		$this->assertStringContainsString( "frame-ancestors 'self'", $csp );
 		$this->assertStringContainsString( 'frame-src \'self\' https://www.google.com', $csp, 'Google Maps Embed.' );
+		$this->assertStringContainsString( 'https://www.instagram.com https://www.facebook.com', $csp, 'Instagram and Facebook embeds.' );
 		$this->assertStringContainsString( 'https://*.paypal.com', $csp );
 		$this->assertStringContainsString( "worker-src 'self' blob:", $csp, 'MapLibre workers.' );
 

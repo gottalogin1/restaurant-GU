@@ -70,8 +70,17 @@ Guam-licensed attorney ([legal-and-policy.md](legal-and-policy.md) §7 to §9).
 - [ ] Register a DMCA agent: visitors can now upload photos.
 - [ ] Photos: raise PHP `upload_max_filesize` to 20M and `post_max_size` to
       24M, and set `GUAM_RESTAURANTS_MAX_UPLOAD_MB` to 20 in wp-config.php
-      (it was 10). Run `wp guam-restaurants cuisine-photos --dry-run`, then
-      without `--dry-run`, and look at each cuisine photo.
+      (it was 10).
+- [ ] Street photos: create a free Mapillary client token
+      (<https://www.mapillary.com/dashboard/developers>), set
+      `GUAM_RESTAURANTS_MAPILLARY_TOKEN`, run
+      `wp guam-restaurants street-photos --dry-run --limit=20`, then without
+      `--dry-run`, and look at a few restaurant pages. Have counsel read
+      section 12 of Mapillary's terms (commercial use) with the rest of the
+      legal review.
+- [ ] Instagram and Facebook posts: pick up to 3 posts for the most visited
+      restaurants that have no photo of their own (restaurant edit screen,
+      "Instagram, Facebook and street photos").
 
 ## Plugins
 

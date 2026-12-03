@@ -14,8 +14,9 @@ defined( 'ABSPATH' ) || exit;
  * where they are needed: directory.js (filter form), hours.js ("open now"
  * labels, computed in the browser so cached pages stay correct), map.js
  * (loads MapLibre only when a map is about to be seen), picker.js (the
- * random place picker) and saved.js (hearts and saved lists, registered by
- * Saved\View).
+ * random place picker), saved.js (hearts and saved lists, registered by
+ * Saved\View) and social.js (Instagram and Facebook embeds, loaded after
+ * the page).
  */
 final class Assets {
 
@@ -29,6 +30,7 @@ final class Assets {
 		'photos'    => 'guam-restaurants-photos',
 		'picker'    => 'guam-restaurants-picker',
 		'saved'     => 'guam-restaurants-saved',
+		'social'    => 'guam-restaurants-social',
 	);
 
 	/**
@@ -91,6 +93,16 @@ final class Assets {
 		);
 
 		wp_register_script( self::SCRIPTS['share'], $base . 'share.js', array(), $ver, array( 'strategy' => 'defer' ) );
+		wp_register_script(
+			self::SCRIPTS['social'],
+			$base . 'social.js',
+			array(),
+			$ver,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
 
 		wp_register_script(
 			self::SCRIPTS['photos'],

@@ -28,7 +28,9 @@ that page. Re-check before building an importer.
 | Google Places API (New) | **Use with limits** | Attorney cleared the directory-use question (2026-10-10). Store only place IDs (plus the business name an admin saves from the review queue, attorney-cleared 2026-10-20); fetch ratings live; never show Places content on or near a non-Google map. |
 | Yelp Places API | **Use with limits** (optional) | Attorney cleared the commercial-use question (2026-10-10). 24-hour cache cap; Yelp ratings may not sit alongside other user-generated content; paid plans start at $229/month. |
 | Pika's Best of Guam (PDN) | **Use with limits** | Facts only (year, category, placing) with source URL, pending PDN's reply. See §8 and `docs/awards-research.md`. |
-| Openverse (openly licensed photos) | **Use with limits** | One illustrative photo per cuisine, CC0, public domain, CC BY or CC BY-SA only, always labeled "Illustrative photo" and credited. See §8a. |
+| Instagram and Facebook embeds (the restaurant's own posts) | **Use with limits** | Shown in Instagram's and Facebook's own frames, never copied; posts an editor picked, plus the Facebook page feed. No Meta app or token. See §8a. |
+| Mapillary (street-level photos) | **Use with limits** | CC BY-SA 4.0 street photos near the restaurant, shown with the Mapillary logo, the photographer and the licence. Free client token. Counsel to read the terms' commercial-use section (§8a). |
+| Openverse (openly licensed photos) | **Removed** (2026-12-03) | Stock cuisine photos looked poor and did not show the restaurant (Sanjay). Removed from the site and the media library. |
 | Restaurant websites (photos) | **Use with limits** | Only with the owner's permission, recorded on the restaurant (§8a). Photos on a website belong to whoever took them. |
 | Page intro facts (Guampedia, Visit Guam, Guam Daily Post, Wikipedia and others) | **Use** | Facts only, in our own words, with each source listed. See §8c. |
 | Village fiesta dates (Guampedia) and weekly food markets (Visit Guam, Stars and Stripes Guam) | **Use** | Facts only (date, village, patron saint; market day, hours, place) with the source link shown beside each one. Truck stops and holiday hours come from owners. See §8d. |
@@ -615,21 +617,30 @@ category, placing) with a source URL per fact; no copied text, images or
 logo. Hold off importing full winner lists until PDN answers the
 permission email in `docs/awards-research.md` §8.
 
-## 8a. Photos (added 2026-10-20)
+## 8a. Photos (added 2026-10-20, changed 2026-12-03)
 
 Sanjay asked for card photos from restaurant websites, else from an image
 search. Website and image-search photos are copyrighted by whoever took
 them, and `docs/legal-and-policy.md` promises to remove photos the site
 uploaded without a license, so neither is copied without permission.
 
+2026-12-03: Sanjay found the stock cuisine photos ugly and wanted actual
+restaurant images, free only (no Google Places photos). His order: (1) the
+restaurant's own Instagram and Facebook posts, embedded; (2) a Mapillary
+street photo when there is no other image. The stock photos are removed.
+
 | | |
 |---|---|
-| Order on a card | Featured image (set by an editor), then the verified owner's photos (claimed listings), then the cuisine's illustrative photo, then the tinted cuisine panel (`Site\Restaurant_View::media()`) |
+| Order | Featured image (set by an editor), then the verified owner's photos (claimed listings), then the newest approved visitor upload. Without one: on the restaurant page top, the first Instagram or Facebook post an editor picked; then a street photo from Mapillary; then a plain panel with an icon and the cuisine name (`Site\Restaurant_View::media()`). List cards and maps never load embeds, so they go from the restaurant's own photo to the street photo. |
 | Website photo | Restaurant edit screen, box "Photo from the restaurant's website": image address, who gave permission, how and when, and a tick box. Without the note and tick nothing is downloaded. The note is kept on the image (`_gr_photo_permission`). |
-| Illustrative photo | Openverse API, <https://api.openverse.org/v1/images/>, which indexes Wikimedia Commons, Flickr and other open collections. `wp guam-restaurants cuisine-photos` searches "<cuisine> food" (with `filter_dead=false`, since the API's own link check makes answers time out) and keeps the first downloadable landscape photo at least 800 px wide under CC0, public domain mark, CC BY or CC BY-SA (all allow commercial use and resizing; NC and ND licenses are excluded). |
-| Label and credit | Every illustrative photo shows "Illustrative photo" (on the restaurant page: "Illustrative photo, not from this restaurant"), the author linked to the source page, and the license linked to its deed, as CC BY asks. |
-| Rate limits | Anonymous Openverse requests are rate limited; the command waits 3 seconds between cuisines and retries with backoff. Limits not checked from here: api.openverse.org, Wikimedia Commons and Flickr are blocked from the cloud environment, so run the command on the server. ⚠️ unverified |
-| Review | Look at each photo after a run. Swap one with `--cuisine=<slug> --refresh`, `--query="<words>"` or `--id=<openverse id>`; remove with `--remove`. |
+| Instagram and Facebook posts | Restaurant edit screen, box "Instagram, Facebook and street photos": the Instagram profile and Facebook page links (from Foursquare, or set there) and up to 3 post links (`gr_social_posts`). Shown with Instagram's embed frame (`instagram.com/p/<code>/embed/`) and Facebook's Embedded Posts and Page Plugin frames (`facebook.com/plugins/post.php`, `page.php`). The photos stay on the restaurant's account; nothing is copied or stored but the links. The Meta oEmbed API is not used: since 2025-11-03 it needs business verification and App Review (developers.facebook.com, "Meta oEmbed Read"). Facebook ended only its Like and Comment plugins on 2026-02-10; Page Plugin and Embedded Posts continue. |
+| Facebook page feed | When a listing has a Facebook page link, the Photos section shows the page's latest posts (Page Plugin), unless an editor ticks "Do not show the Facebook page feed". Nobody checked that the link is right, so it never takes the top of the page. |
+| Loading | The frames load from the visitor's browser after the page has loaded, when they come near the screen (`assets/site/social.js`). Instagram and Facebook receive the visitor's IP address and may set cookies in their frames (privacy policy, "Content from other services"). The CSP allows `https://www.instagram.com` and `https://www.facebook.com` in `frame-src`. |
+| Street photo | Mapillary API, <https://graph.mapillary.com/images>, with a free client token (`GUAM_RESTAURANTS_MAPILLARY_TOKEN`, from <https://www.mapillary.com/dashboard/developers>; sent in the `Authorization: OAuth` header). `wp guam-restaurants street-photos` searches a box 60 m around each restaurant that has no photo of its own (Mapillary's box limit is 0.01 square degrees), keeps flat photos (no 360°) whose camera points within 45° of the restaurant, and downloads the best one (near, facing it, recent) from `thumb_2048_url` into the media library. Thumbnail addresses expire, so the copy is kept. |
+| Street photo credit | Mapillary's terms (§11, effective 2024-02-15): sites that serve downloaded images must show the Mapillary logo and link to Mapillary or the image page. Each street photo shows "Street photo", the Mapillary logo linked to `mapillary.com/app/?pKey=<id>`, the photographer's user name and CC BY-SA 4.0 linked to the deed. The logo (white, `assets/site/mapillary-logo.svg`) comes from the MIT-licensed mapillary-js 4.1.2 package. ⚠️ Mapillary's terms §12 limit commercial use of the Mapillary Services; the images themselves are CC BY-SA. Counsel to confirm before launch. |
+| Rate limits | Mapillary search: 10,000 requests a minute per app. The command waits 1 second between restaurants and retries with backoff; a refused token stops the run. graph.mapillary.com is blocked from the cloud environment, so the command runs on Sanjay's machine or the server. ⚠️ unverified from here |
+| Review | Look at a few pages after a run. Remove a street photo that does not show the place on the restaurant edit screen (tick "Remove this street photo") or with `--restaurant=<id> --remove`; that photo is not picked again (`_gr_street_rejected`). |
+| Stock photos (removed) | Until 2026-12-03 each cuisine had an illustrative Openverse photo (`cuisine-photos`). Sanjay found them ugly and asked for real restaurant images. The migration `2026-12-03-remove-stock-photos` deletes those images and their files. |
 
 ## 8b. Japanese and Korean translations (added 2026-10-20)
 
@@ -823,7 +834,8 @@ Foursquare extract or the owner; the sweep adds no new source of facts.
 | Map tiles | OpenFreeMap by default, or MapTiler Cloud (Flex) via `GUAM_RESTAURANTS_MAP_STYLE_URL`; Google Maps Embed on pages with Google content | **Fetched live** in the visitor's browser | n/a |
 | Corrections and owner listing requests | Visitors and owners via the correction form | Stored privately in the review queue; only verified facts are published, with a source | Kept in the queue |
 | Listing view counts | Our own site (anonymous daily counts) | Stored, aggregate only | 400 days |
-| Illustrative cuisine photo and its credit (title, author, license, source page, Openverse id) | Openverse (CC0, PDM, CC BY, CC BY-SA) | **Stored permanently** in the media library, always shown with label and credit | When an editor runs `cuisine-photos --refresh` |
+| Street photo and its credit (Mapillary image id, photographer's user name, date taken, distance) | Mapillary (CC BY-SA 4.0) | **Stored permanently** in the media library, always shown with the Mapillary logo and credit | When an editor runs `street-photos --refresh` or removes it |
+| Instagram and Facebook post and page links | The restaurant's own accounts (links from Foursquare or editors) | **Stored** as links only; the posts load in Instagram's and Facebook's frames in the visitor's browser | n/a |
 | Visitor and owner photo uploads (reduced copy, dish name, optional dish rating, display name, agreement version) | First-party, under the photo upload agreement | **Stored permanently** after approval; the full-size original is deleted after 30 days; email never stored | n/a |
 | Restaurant photo from its own website, with the permission note | Restaurant website, owner's permission | **Stored permanently** as the featured image; removed if the owner asks | n/a |
 | Fiesta dates and weekly market days, hours and places, with source URL and date checked | Guampedia, Visit Guam, Stars and Stripes Guam (facts only) | **Stored permanently** in `data/` or the saved option | Yearly for fiestas; check markets every few months |

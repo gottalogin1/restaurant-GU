@@ -16,7 +16,7 @@ WP       := $(COMPOSE) run --rm cli wp
 COMPOSER_CMD := $(if $(shell command -v composer 2>/dev/null),composer,$(COMPOSE) run --rm --user $(shell id -u):$(shell id -g) composer)
 PHP_RUN  := $(if $(shell command -v php 2>/dev/null),,$(COMPOSE) run --rm --user $(shell id -u):$(shell id -g) -w /project cli)
 
-.PHONY: help setup update up down reset install composer woocommerce https lint lint-fix test wp logs fsq-extract photo-source-check
+.PHONY: help setup update up down reset install composer woocommerce https lint lint-fix test wp logs fsq-extract
 
 # WooCommerce for local development and tests (premium profile checkout). Pinned and checked;
 # downloaded from the GitHub release because wordpress.org is not reachable from every machine.
@@ -122,7 +122,7 @@ translations: ## After changing interface text: refresh the translation files, t
 	$(COMPOSE) run --rm -T --user "$(shell id -u):$(shell id -g)" -e HOME=/tmp -e WP_CLI_ALLOW_ROOT=1 -w /project/wp-content/plugins/guam-restaurants-core cli sh -c '\
 		wp i18n make-pot . languages/guam-restaurants-core.pot --skip-block-json --skip-theme-json --skip-audit --exclude=vendor,tests,assets/vendor \
 		&& wp i18n update-po languages/guam-restaurants-core.pot languages \
-		&& rm -f languages/*.json && wp i18n make-mo languages && wp i18n make-json languages --no-purge'
+		&& rm -f languages/*.json && wp i18n make-mo languages && wp i18n make-json languages'
 	@for code in ja ko; do echo "Saved text without a $$code translation:"; $(WP) guam-restaurants translations missing --lang=$$code --format=count; done
 
 .PHONY: plugins
@@ -140,10 +140,6 @@ fsq-extract: ## Download Guam's places from Foursquare Open Source Places into .
 		-v "$(CURDIR)/bin:/scripts:ro" -v "$(CURDIR)/.cache:/out" python:3.12-slim sh -c \
 		"pip install --quiet --root-user-action=ignore duckdb==$(DUCKDB_VERSION) && python -I /scripts/fsq-extract-guam.py /out/fsq-guam.jsonl && chown $(shell id -u):$(shell id -g) /out/fsq-guam.jsonl"
 	@echo "Next: make wp ARGS=\"guam-restaurants import-fsq --input=/project/.cache/fsq-guam.jsonl --dry-run\""
-
-photo-source-check: ## Time Openverse and Wikimedia requests from this machine and from the cli container (for cuisine-photos timeouts).
-	@sh bin/photo-source-check.sh "host"
-	@$(COMPOSE) run --rm --no-deps --entrypoint sh cli /project/bin/photo-source-check.sh "cli container"
 
 wp: ## Run WP-CLI, e.g. `make wp ARGS="plugin list"`.
 	$(WP) $(ARGS)

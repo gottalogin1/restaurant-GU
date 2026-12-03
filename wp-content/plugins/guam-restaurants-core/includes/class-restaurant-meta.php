@@ -185,6 +185,20 @@ final class Restaurant_Meta {
 				'sanitize'    => array( self::class, 'sanitize_social_url' ),
 				'schema'      => array(),
 			),
+			Photos\Social_Embeds::POSTS       => array(
+				'type'        => 'string',
+				'description' => __( 'Instagram or Facebook posts to show on the page, one link per line.', 'guam-restaurants-core' ),
+				'default'     => '',
+				'sanitize'    => array( Photos\Social_Embeds::class, 'sanitize_posts' ),
+				'schema'      => array( 'maxLength' => 2000 ),
+			),
+			Photos\Social_Embeds::NO_FEED     => array(
+				'type'        => 'boolean',
+				'description' => __( 'Whether to hide the Facebook page feed.', 'guam-restaurants-core' ),
+				'default'     => false,
+				'sanitize'    => 'rest_sanitize_boolean',
+				'schema'      => array(),
+			),
 			self::HOURS                       => array(
 				'type'        => 'object',
 				'description' => __( 'Structured weekly opening hours.', 'guam-restaurants-core' ),
