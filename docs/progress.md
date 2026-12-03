@@ -439,4 +439,10 @@ Legal and code:
 - Requested by Sanjay (2026-12-04) after the street-photo run above. Recommended: take our own storefront photos, then ask owners for food photos.
 - Done: Restaurants > Photo run (`Photos\Photo_Run`). Lists published, open restaurants with no photo of their own; sorts them by distance from the phone (Permissions-Policy allows `geolocation=(self)` on that screen only; elsewhere it stays off); a chosen photo uploads at once and becomes the featured image (at most 2048 px JPEG, camera and location data removed, original not kept). Directions and Edit links on each place.
 - Checked: PHPUnit (3 new tests in photo-run-test.php); phone check in the local stack (iPhone 13 size, location near Tamuning): nearest first, upload, notice, photo on the restaurant page, no camera data in the file, no sideways scroll.
-- Remaining: Sanjay's first photo run on the live site; owner outreach kit for food photos (if he picks it).
+- Remaining: Sanjay's first photo run on the live site.
+
+## Photo requests: asking owners for photos, 2026-12-04
+- Requested by Sanjay (2026-12-04, "Both, phone page first"): the owner outreach kit after the photo run page.
+- Done: Restaurants > Photo requests (`Photos\Photo_Requests`). Lists the restaurants with no photo of their own (same list as the photo run), with contact links, a ready message (name, site name and page link filled in; editable; Copy button; email link with subject and body) and a status (To ask, Asked, Said yes, Said no) with a note. "Add as main photo" takes a photo an owner sent plus who said yes, how and when (required), stores it like a photo run photo, keeps the note as `_gr_photo_permission`, and marks the request yes. A restaurant leaves the list once it has a photo.
+- Checked: PHPUnit (3 new tests in photo-requests-test.php); local stack: status save moves a row from To ask to Asked, a sent photo becomes the featured image and the row leaves the list.
+- Remaining: Sanjay sends the messages (nothing is sent from the site).

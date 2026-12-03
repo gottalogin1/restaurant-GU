@@ -136,6 +136,7 @@ final class Plugin {
 		Photos\Photo_Rest_Controller::register();
 		Photos\Moderation_Screen::register();
 		Photos\Photo_Run::register();
+		Photos\Photo_Requests::register();
 		Dishes\Display::register();
 		Dishes\Dish_Index::register();
 		Dishes\Dish_Pages::register();
