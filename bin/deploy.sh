@@ -23,7 +23,7 @@
 # `wp guam-restaurants preflight` (--strict on production); smoke test the health endpoint
 # and home page. If anything after the rsync fails, it prints the rollback command.
 
-set -euo pipefail
+set -Eeuo pipefail
 
 ENVIRONMENT="${1:-}"
 DRY_RUN=0
