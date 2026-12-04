@@ -617,7 +617,7 @@ category, placing) with a source URL per fact; no copied text, images or
 logo. Hold off importing full winner lists until PDN answers the
 permission email in `docs/awards-research.md` §8.
 
-## 8a. Photos (added 2026-10-20, changed 2026-12-03)
+## 8a. Photos (added 2026-10-20, changed 2026-12-04)
 
 Sanjay asked for card photos from restaurant websites, else from an image
 search. Website and image-search photos are copyrighted by whoever took
@@ -632,6 +632,7 @@ street photo when there is no other image. The stock photos are removed.
 | | |
 |---|---|
 | Order | Featured image (set by an editor), then the verified owner's photos (claimed listings), then the newest approved visitor upload. Without one: on the restaurant page top, the first Instagram or Facebook post an editor picked; then a street photo from Mapillary; then a plain panel with an icon and the cuisine name (`Site\Restaurant_View::media()`). List cards and maps never load embeds, so they go from the restaurant's own photo to the street photo. |
+| Our own photos | Restaurants > Photo run (`Photos\Photo_Run`, editors and administrators): a phone page listing the published restaurants with no photo of their own, nearest first (the phone's location, asked only on that screen). A photo taken there becomes the featured image at once: a copy at most 2048 px, JPEG, with camera and location data removed; the original is not kept. We took these photos, so they need no permission note or credit. Added 2026-12-04, when Mapillary had a street photo for only 6 of 240 places. |
 | Website photo | Restaurant edit screen, box "Photo from the restaurant's website": image address, who gave permission, how and when, and a tick box. Without the note and tick nothing is downloaded. The note is kept on the image (`_gr_photo_permission`). |
 | Instagram and Facebook posts | Restaurant edit screen, box "Instagram, Facebook and street photos": the Instagram profile and Facebook page links (from Foursquare, or set there) and up to 3 post links (`gr_social_posts`). Shown with Instagram's embed frame (`instagram.com/p/<code>/embed/`) and Facebook's Embedded Posts and Page Plugin frames (`facebook.com/plugins/post.php`, `page.php`). The photos stay on the restaurant's account; nothing is copied or stored but the links. The Meta oEmbed API is not used: since 2025-11-03 it needs business verification and App Review (developers.facebook.com, "Meta oEmbed Read"). Facebook ended only its Like and Comment plugins on 2026-02-10; Page Plugin and Embedded Posts continue. |
 | Facebook page feed | When a listing has a Facebook page link, the Photos section shows the page's latest posts (Page Plugin), unless an editor ticks "Do not show the Facebook page feed". Nobody checked that the link is right, so it never takes the top of the page. |
